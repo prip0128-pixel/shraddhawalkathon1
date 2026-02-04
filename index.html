@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAN-STOP Walkathon</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial Black', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+            overflow-x: auto;
+        }
+        .poster {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.2em; font-weight: bold; }
+        .main-title {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+        .subtitle { font-size: 1.8em; margin-bottom: 30px; opacity: 0.9; }
+        .date-time {
+            font-size: 2em;
+            background: rgba(255,255,255,0.2);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .run-event {
+            font-size: 2.2em;
+            color: #ffd700;
+            margin: 20px 0;
+        }
+        .lead-partner {
+            font-size: 1.5em;
+            color: #90EE90;
+            margin-bottom: 10px;
+        }
+        .venue {
+            font-size: 1.4em;
+            background: rgba(0,0,0,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .registration {
+            background: linear-gradient(135deg, rgba(255,215,0,0.3), rgba(255,69,0,0.3));
+            border: 3px dashed #ffd700;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .age-fees {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .qr-container {
+            margin: 20px auto;
+            width: 200px;
+            height: 200px;
+        }
+        #qrcode { width: 100%; height: 100%; }
+        .scan-text {
+            font-size: 1.5em;
+            margin-top: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .contact {
+            font-size: 1.6em;
+            margin: 30px 0;
+            letter-spacing: 1px;
+        }
+        .partners {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .partner {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .original-poster {
+            margin-top: 30px;
+            max-width: 100%;
+            border-radius: 10px;
+            opacity: 0.8;
+        }
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.5em; }
+            .poster { padding: 20px; }
+            .age-fees { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="logo-section">
+            <div class="logo">Shraddx Sethu Interact</div>
+            <img src="image-33.jpg" alt="Event Logo" style="height: 80px; opacity: 0.9;">
+        </div>
+        <h1 class="main-title">CAN-STOP WALKATHON</h1>
+        <div class="subtitle">3KX5K Run Event</div>
+        
+        <div class="date-time">Sunday, 22nd Feb 2026 at 6 am</div>
+        
+        <div class="run-event">Lead Partner: SETH FC</div>
+        
+        <div class="venue">Shraddx Children's Academy, Padur</div>
+        
+        <div class="registration">
+            <h2 style="font-size: 2em; margin-bottom: 20px;">For ages 10 and above</h2>
+            <div class="age-fees">
+                <div>10-17 yrs<br><span style="font-size: 1.5em; color: #ffd700;">₹100</span></div>
+                <div>18+ yrs<br><span style="font-size: 1.5em; color: #ffd700;">₹150</span></div>
+            </div>
+            <div class="qr-container">
+                <canvas id="qrcode"></canvas>
+            </div>
+            <div class="scan-text">SCAN TO REGISTER</div>
+        </div>
+        
+        <div class="contact">Contact: +91 99472 02634</div>
+        
+        <div class="partners">
+            <div class="partner">Platinum Sponsor<br>ZOZO</div>
+            <div class="partner">Medical Partner<br>PROMED HOSPITAL</div>
+            <div class="partner">Gold Sponsor<br>CASA GRANDE</div>
+        </div>
+        
+        <img src="image-33.jpg" alt="Original Poster" class="original-poster">
+    </div>
+
+    <script>
+        QRCode.toCanvas(document.getElementById('qrcode'), 'https://canstop-walkathon.vercel.app/register', {
+            width: 200,
+            margin: 2,
+            color: {
+                dark: '#000000',
+                light: '#FFFFFF'
+            }
+        }, function (error) {
+            if (error) console.error(error);
+        }).catch(err => console.error(err));
+    </script>
+</body>
+</html>
